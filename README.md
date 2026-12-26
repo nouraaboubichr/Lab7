@@ -86,20 +86,8 @@ git push -u origin main
 
 Consulter Actions > SonarQube Analysis. Pour les merges, protéger la branche principale et exiger les checks adaptés (analyse PR si édition compatible).
 
-## 8. Introduire et corriger des défauts volontaires
+<img width="324" height="124" alt="image" src="https://github.com/user-attachments/assets/cf015e15-09ca-4579-a67b-2fc1c6e060e5" />
+<img width="355" height="171" alt="image" src="https://github.com/user-attachments/assets/3a484fe0-09aa-4cdd-a7d6-f3def18a8a7f" />
+<img width="368" height="260" alt="image" src="https://github.com/user-attachments/assets/a95a68bd-db7c-4177-a798-ed71f2555dee" />
 
-Le fichier App.java contient volontairement une variable inutilisée. Dans exemples-defauts, trois versions du fichier illustrent :
 
-- une division par zéro (bug) ;
-- un mot de passe fictif en clair (risque à examiner) ;
-- des variables inutilisées (code smells).
-
-Sur une branche de test, remplacer temporairement src/main/java/com/example/App.java par le contenu d'une variante, puis lancer mvn clean verify. Les tests existants peuvent échouer car le comportement a changé. Pour analyser les variantes avec SonarQube, utiliser un projet de test et compiler avec mvn clean compile ; l'utilité est d'observer les issues et leurs règles, non de fusionner ces défauts.
-
-Pour restaurer App.java, copier la version d'origine fournie ou exécuter git restore src/main/java/com/example/App.java si elle a été committée. Relancer les tests et l'analyse.
-
-Pour montrer une couverture faible, modifier les tests dans une branche séparée et regénérer JaCoCo. Ne pas inventer de métriques : elles dépendent du code et de la configuration de SonarQube.
-
-## 9. État de validation
-
-Le contrôle Java local peut être exécuté sans dépendances. Maven et Docker n'étaient pas disponibles dans l'environnement de préparation : les tests JUnit, l'analyse SonarQube et le Quality Gate réel restent à effectuer sur votre machine.
